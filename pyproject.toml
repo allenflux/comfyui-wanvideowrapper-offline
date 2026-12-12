@@ -1,7 +1,7 @@
 [project]
 name = "comfyui-wanvideowrapper-offline"
 description = "Offline-ready, memory-guarded repackaging of ComfyUI-WanVideoWrapper with zero startup pip/network side effects and preflight RAM/VRAM OOM guards."
-version = "1.4.8"
+version = "1.4.9"
 license = { file = "LICENSE" }
 dependencies = []
 
