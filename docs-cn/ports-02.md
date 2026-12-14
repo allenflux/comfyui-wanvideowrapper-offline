@@ -1,4 +1,4 @@
-# ComfyUI-WanVideoWrapper · 接线图册
+# WanVideoWrapper · 接线图册
 
 [返回节点索引](../readme.md#catalog)　·　[上一页](ports-01.md)　·　[下一页](ports-03.md)
 
@@ -21,15 +21,7 @@
 
 工作流标识 `FantasyTalkingModelLoader`　·　菜单 `WanVideoWrapper`
 
-```mermaid
-flowchart LR
-    N["FantasyTalking Model Loader"]
-    A["model · COMBO<br/>base_precision · COMBO"] -->|必填| N
-    N -->|输出| Z["model · FANTASYTALKINGMODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![FantasyTalking Model Loader · 接线图](art/node-011.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -43,15 +35,7 @@ flowchart LR
 
 工作流标识 `FantasyTalkingWav2VecEmbeds`　·　菜单 `WanVideoWrapper`
 
-```mermaid
-flowchart LR
-    N["FantasyTalking Wav2Vec Embeds"]
-    A["wav2vec_model · WAV2VECMODEL<br/>fantasytalking_model · FANTASYTALKINGMODEL<br/>audio · AUDIO<br/>num_frames · INT<br/>另有 3 项"] -->|必填| N
-    N -->|输出| Z["fantasytalking_embeds · FANTASYTALKING_EMBEDS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![FantasyTalking Wav2Vec Embeds · 接线图](art/node-012.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -70,17 +54,7 @@ flowchart LR
 
 工作流标识 `HuMoEmbeds`　·　菜单 `WanVideoWrapper`
 
-```mermaid
-flowchart LR
-    N["HuMo Embeds"]
-    A["num_frames · INT<br/>width · INT<br/>height · INT<br/>audio_scale · FLOAT<br/>另有 3 项"] -->|必填| N
-    B["whisper_model · WHISPERMODEL<br/>vae · WANVAE<br/>reference_images · IMAGE<br/>audio · AUDIO<br/>另有 1 项"] -->|可选| N
-    N -->|输出| Z["image_embeds · WANVIDIMAGE_EMBEDS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![HuMo Embeds · 接线图](art/node-013.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -104,15 +78,7 @@ flowchart LR
 
 工作流标识 `LoadLynxResampler`　·　菜单 `WanVideoWrapper`
 
-```mermaid
-flowchart LR
-    N["Load Lynx Resampler"]
-    A["model_name · COMBO<br/>precision · COMBO"] -->|必填| N
-    N -->|输出| Z["resampler · LYNXRESAMPLER"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Load Lynx Resampler · 接线图](art/node-014.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -126,17 +92,7 @@ flowchart LR
 
 工作流标识 `LoadNLFModel`　·　菜单 `WanVideoWrapper`
 
-```mermaid
-flowchart LR
-    N["Load NLF Model"]
-    A["nlf_model · COMBO"] -->|必填| N
-    B["warmup · BOOLEAN"] -->|可选| N
-    N -->|输出| Z["nlf_model · NLFMODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Load NLF Model · 接线图](art/node-015.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -150,15 +106,7 @@ flowchart LR
 
 工作流标识 `LoadVQVAE`　·　菜单 `WanVideoWrapper`
 
-```mermaid
-flowchart LR
-    N["Load VQVAE"]
-    A["model_name · COMBO"] -->|必填| N
-    N -->|输出| Z["vqvae · VQVAE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Load VQVAE · 接线图](art/node-016.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -171,17 +119,7 @@ flowchart LR
 
 工作流标识 `LongCatAvatarWhisperEmbeds`　·　菜单 `WanVideoWrapper`
 
-```mermaid
-flowchart LR
-    N["LongCat Avatar Whisper Embeds (v1.5)"]
-    A["whisper_model · WHISPERMODEL<br/>audio_1 · AUDIO<br/>normalize_loudness · BOOLEAN<br/>num_frames · INT<br/>另有 4 项"] -->|必填| N
-    B["audio_2 · AUDIO<br/>audio_3 · AUDIO<br/>audio_4 · AUDIO<br/>ref_target_masks · MASK"] -->|可选| N
-    N -->|输出| Z["multitalk_embeds · MULTITALK_EMBEDS<br/>audio · AUDIO<br/>num_frames · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![LongCat Avatar Whisper Embeds (v1.5) · 接线图](art/node-017.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -207,15 +145,7 @@ flowchart LR
 
 工作流标识 `LynxEncodeFaceIP`　·　菜单 `WanVideoWrapper`
 
-```mermaid
-flowchart LR
-    N["Lynx Encode Face IP"]
-    A["resampler · LYNXRESAMPLER<br/>ip_image · IMAGE"] -->|必填| N
-    N -->|输出| Z["lynx_face_embeds · LYNXIP"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Lynx Encode Face IP · 接线图](art/node-018.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -229,15 +159,7 @@ flowchart LR
 
 工作流标识 `LynxInsightFaceCrop`　·　菜单 `WanVideoWrapper`
 
-```mermaid
-flowchart LR
-    N["Lynx InsightFace Crop"]
-    A["image · IMAGE"] -->|必填| N
-    N -->|输出| Z["ip_image · IMAGE<br/>ref_image · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Lynx InsightFace Crop · 接线图](art/node-019.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -251,17 +173,7 @@ flowchart LR
 
 工作流标识 `MochaEmbeds`　·　菜单 `WanVideoWrapper`
 
-```mermaid
-flowchart LR
-    N["Mocha Embeds"]
-    A["vae · WANVAE<br/>force_offload · BOOLEAN<br/>input_video · IMAGE<br/>mask · MASK<br/>另有 1 项"] -->|必填| N
-    B["ref2 · IMAGE<br/>tiled_vae · BOOLEAN"] -->|可选| N
-    N -->|输出| Z["image_embeds · WANVIDIMAGE_EMBEDS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Mocha Embeds · 接线图](art/node-020.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

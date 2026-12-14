@@ -1,4 +1,4 @@
-# ComfyUI-WanVideoWrapper · 接线图册
+# WanVideoWrapper · 接线图册
 
 [返回节点索引](../readme.md#catalog)　·　[下一页](ports-02.md)
 
@@ -21,15 +21,7 @@
 
 工作流标识 `FaceMaskFromPoseKeypoints`　·　菜单 `ControlNet Preprocessors/Pose Keypoint Postprocess`
 
-```mermaid
-flowchart LR
-    N["Face Mask From Pose Keypoints"]
-    A["pose_kps · POSE_KEYPOINT<br/>person_index · INT"] -->|必填| N
-    N -->|输出| Z["MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Face Mask From Pose Keypoints · 接线图](art/node-001.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -43,17 +35,7 @@ flowchart LR
 
 工作流标识 `DrawGaussianNoiseOnImage`　·　菜单 `KJNodes/masking`
 
-```mermaid
-flowchart LR
-    N["Draw Gaussian Noise On Image"]
-    A["image · IMAGE<br/>mask · MASK"] -->|必填| N
-    B["device · COMBO<br/>seed · INT"] -->|可选| N
-    N -->|输出| Z["images · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Draw Gaussian Noise On Image · 接线图](art/node-002.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -69,15 +51,7 @@ flowchart LR
 
 工作流标识 `DownloadAndLoadWav2VecModel`　·　菜单 `WanVideoWrapper`
 
-```mermaid
-flowchart LR
-    N["(Down)load Wav2Vec Model"]
-    A["model · COMBO<br/>base_precision · COMBO<br/>load_device · COMBO"] -->|必填| N
-    N -->|输出| Z["wav2vec_model · WAV2VECMODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![(Down)load Wav2Vec Model · 接线图](art/node-003.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -92,17 +66,7 @@ flowchart LR
 
 工作流标识 `DownloadAndLoadNLFModel`　·　菜单 `WanVideoWrapper`
 
-```mermaid
-flowchart LR
-    N["(Download)Load NLF Model"]
-    A["url · COMBO"] -->|必填| N
-    B["warmup · BOOLEAN"] -->|可选| N
-    N -->|输出| Z["nlf_model · NLFMODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![(Download)Load NLF Model · 接线图](art/node-004.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -116,15 +80,7 @@ flowchart LR
 
 工作流标识 `CreateCFGScheduleFloatList`　·　菜单 `WanVideoWrapper`
 
-```mermaid
-flowchart LR
-    N["Create CFG Schedule Float List"]
-    A["steps · INT<br/>cfg_scale_start · FLOAT<br/>cfg_scale_end · FLOAT<br/>interpolation · COMBO<br/>另有 2 项"] -->|必填| N
-    N -->|输出| Z["float_list · FLOAT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Create CFG Schedule Float List · 接线图](art/node-005.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -142,15 +98,7 @@ flowchart LR
 
 工作流标识 `CreateScheduleFloatList`　·　菜单 `WanVideoWrapper`
 
-```mermaid
-flowchart LR
-    N["Create Schedule Float List"]
-    A["steps · INT<br/>start_value · FLOAT<br/>end_value · FLOAT<br/>default_value · FLOAT<br/>另有 3 项"] -->|必填| N
-    N -->|输出| Z["float_list · FLOAT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Create Schedule Float List · 接线图](art/node-006.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -169,17 +117,7 @@ flowchart LR
 
 工作流标识 `DrawArcFaceLandmarks`　·　菜单 `WanVideoWrapper`
 
-```mermaid
-flowchart LR
-    N["Draw ArcFace Landmarks"]
-    A["lynx_face_embeds · LYNXIP<br/>image · IMAGE"] -->|必填| N
-    B["image · IMAGE"] -->|可选| N
-    N -->|输出| Z["landmarked_image · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Draw ArcFace Landmarks · 接线图](art/node-007.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -194,17 +132,7 @@ flowchart LR
 
 工作流标识 `DrawNLFPoses`　·　菜单 `WanVideoWrapper`
 
-```mermaid
-flowchart LR
-    N["Draw NLF Poses"]
-    A["poses · NLFPRED<br/>width · INT<br/>height · INT"] -->|必填| N
-    B["stick_width · FLOAT<br/>point_radius · INT<br/>style · COMBO"] -->|可选| N
-    N -->|输出| Z["image · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Draw NLF Poses · 接线图](art/node-008.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -222,15 +150,7 @@ flowchart LR
 
 工作流标识 `DummyComfyWanModelObject`　·　菜单 `WanVideoWrapper`
 
-```mermaid
-flowchart LR
-    N["Dummy Comfy Wan Model Object"]
-    A["shift · FLOAT"] -->|必填| N
-    N -->|输出| Z["model · MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Dummy Comfy Wan Model Object · 接线图](art/node-009.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -243,15 +163,7 @@ flowchart LR
 
 工作流标识 `ExtractStartFramesForContinuations`　·　菜单 `WanVideoWrapper`
 
-```mermaid
-flowchart LR
-    N["Extract Start Frames For Continuations"]
-    A["input_video_frames · IMAGE<br/>num_frames · INT"] -->|必填| N
-    N -->|输出| Z["start_frames · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Extract Start Frames For Continuations · 接线图](art/node-010.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

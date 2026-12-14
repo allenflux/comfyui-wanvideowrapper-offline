@@ -1,4 +1,4 @@
-# ComfyUI-WanVideoWrapper · 接线图册
+# WanVideoWrapper · 接线图册
 
 [返回节点索引](../readme.md#catalog)　·　[上一页](ports-09.md)　·　[下一页](ports-11.md)
 
@@ -21,15 +21,7 @@
 
 工作流标识 `WanVideoMiniMaxRemoverEmbeds`　·　菜单 `WanVideoWrapper`
 
-```mermaid
-flowchart LR
-    N["WanVideo MiniMax Remover Embeds"]
-    A["width · INT<br/>height · INT<br/>num_frames · INT<br/>latents · LATENT<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["image_embeds · WANVIDIMAGE_EMBEDS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![WanVideo MiniMax Remover Embeds · 接线图](art/node-091.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -46,17 +38,7 @@ flowchart LR
 
 工作流标识 `WanVideoModelLoader`　·　菜单 `WanVideoWrapper`
 
-```mermaid
-flowchart LR
-    N["WanVideo Model Loader"]
-    A["model · COMBO<br/>base_precision · COMBO<br/>quantization · COMBO<br/>load_device · COMBO"] -->|必填| N
-    B["attention_mode · COMBO<br/>compile_args · WANCOMPILEARGS<br/>block_swap_args · BLOCKSWAPARGS<br/>lora · WANVIDLORA<br/>另有 6 项"] -->|可选| N
-    N -->|输出| Z["model · WANVIDEOMODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![WanVideo Model Loader · 接线图](art/node-092.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -82,15 +64,7 @@ flowchart LR
 
 工作流标识 `WanVideoAddMTVMotion`　·　菜单 `WanVideoWrapper`
 
-```mermaid
-flowchart LR
-    N["WanVideo MTV Crafter Motion"]
-    A["embeds · WANVIDIMAGE_EMBEDS<br/>mtv_crafter_motion · MTVCRAFTERMOTION<br/>strength · FLOAT<br/>start_percent · FLOAT<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["image_embeds · WANVIDIMAGE_EMBEDS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![WanVideo MTV Crafter Motion · 接线图](art/node-093.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -107,15 +81,7 @@ flowchart LR
 
 工作流标识 `WanVideoPassImagesFromSamples`　·　菜单 `WanVideoWrapper`
 
-```mermaid
-flowchart LR
-    N["WanVideo Pass Images From Samples"]
-    A["samples · LATENT"] -->|必填| N
-    N -->|输出| Z["images · IMAGE<br/>output_path · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![WanVideo Pass Images From Samples · 接线图](art/node-094.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -129,17 +95,7 @@ flowchart LR
 
 工作流标识 `WanVideoPhantomEmbeds`　·　菜单 `WanVideoWrapper`
 
-```mermaid
-flowchart LR
-    N["WanVideo Phantom Embeds"]
-    A["num_frames · INT<br/>phantom_latent_1 · LATENT<br/>phantom_cfg_scale · FLOAT<br/>phantom_start_percent · FLOAT<br/>另有 1 项"] -->|必填| N
-    B["phantom_latent_2 · LATENT<br/>phantom_latent_3 · LATENT<br/>phantom_latent_4 · LATENT<br/>vace_embeds · WANVIDIMAGE_EMBEDS"] -->|可选| N
-    N -->|输出| Z["image_embeds · WANVIDIMAGE_EMBEDS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![WanVideo Phantom Embeds · 接线图](art/node-095.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -160,15 +116,7 @@ flowchart LR
 
 工作流标识 `WanVideoPreviewEmbeds`　·　菜单 `WanVideoWrapper`
 
-```mermaid
-flowchart LR
-    N["WanVideo Preview Embeds"]
-    A["embeds · WANVIDIMAGE_EMBEDS"] -->|必填| N
-    N -->|输出| Z["image_embeds · LATENT<br/>mask · MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![WanVideo Preview Embeds · 接线图](art/node-096.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -182,17 +130,7 @@ flowchart LR
 
 工作流标识 `WanVideoRealisDanceLatents`　·　菜单 `WanVideoWrapper`
 
-```mermaid
-flowchart LR
-    N["WanVideo RealisDance Latents"]
-    A["ref_latent · LATENT<br/>pose_cond_start_percent · FLOAT<br/>pose_cond_end_percent · FLOAT"] -->|必填| N
-    B["smpl_latent · LATENT<br/>hamer_latent · LATENT"] -->|可选| N
-    N -->|输出| Z["add_cond_latents · ADD_COND_LATENTS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![WanVideo RealisDance Latents · 接线图](art/node-097.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -209,15 +147,7 @@ flowchart LR
 
 工作流标识 `WanVideoReCamMasterCameraEmbed`　·　菜单 `WanVideoWrapper`
 
-```mermaid
-flowchart LR
-    N["WanVideo ReCamMaster Camera Embed"]
-    A["camera_poses · CAMERAPOSES<br/>latents · LATENT"] -->|必填| N
-    N -->|输出| Z["camera_embeds · WANVIDIMAGE_EMBEDS<br/>camera_poses · CAMERAPOSES"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![WanVideo ReCamMaster Camera Embed · 接线图](art/node-098.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -232,15 +162,7 @@ flowchart LR
 
 工作流标识 `WanVideoReCamMasterDefaultCamera`　·　菜单 `WanVideoWrapper`
 
-```mermaid
-flowchart LR
-    N["WanVideo ReCamMaster Default Camera"]
-    A["camera_type · COMBO<br/>latents · LATENT"] -->|必填| N
-    N -->|输出| Z["camera_poses · CAMERAPOSES"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![WanVideo ReCamMaster Default Camera · 接线图](art/node-099.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -254,15 +176,7 @@ flowchart LR
 
 工作流标识 `WanVideoReCamMasterGenerateOrbitCamera`　·　菜单 `WanVideoWrapper`
 
-```mermaid
-flowchart LR
-    N["WanVideo ReCamMaster Generate Orbit Camera"]
-    A["num_frames · INT<br/>degrees · INT"] -->|必填| N
-    N -->|输出| Z["camera_poses · CAMERAPOSES"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![WanVideo ReCamMaster Generate Orbit Camera · 接线图](art/node-100.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

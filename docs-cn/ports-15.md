@@ -1,4 +1,4 @@
-# ComfyUI-WanVideoWrapper · 接线图册
+# WanVideoWrapper · 接线图册
 
 [返回节点索引](../readme.md#catalog)　·　[上一页](ports-14.md)
 
@@ -14,15 +14,7 @@
 
 工作流标识 `WanVideoEmptyMMAudioLatents`　·　菜单 `WanVideoWrapper/Ovi`
 
-```mermaid
-flowchart LR
-    N["WanVideo Empty MMAudio Latents"]
-    A["length · INT"] -->|必填| N
-    N -->|输出| Z["samples · LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![WanVideo Empty MMAudio Latents · 接线图](art/node-141.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -35,15 +27,7 @@ flowchart LR
 
 工作流标识 `WanVideoEncodeOviAudio`　·　菜单 `WanVideoWrapper/Ovi`
 
-```mermaid
-flowchart LR
-    N["WanVideo Encode Ovi Audio"]
-    A["mmaudio_vae · MMAUDIOVAE<br/>audio · AUDIO"] -->|必填| N
-    N -->|输出| Z["samples · LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![WanVideo Encode Ovi Audio · 接线图](art/node-142.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -57,17 +41,7 @@ flowchart LR
 
 工作流标识 `WanVideoOviCFG`　·　菜单 `WanVideoWrapper/Ovi`
 
-```mermaid
-flowchart LR
-    N["WanVideo Ovi CFG"]
-    A["original_text_embeds · WANVIDEOTEXTEMBEDS<br/>ovi_audio_cfg · FLOAT"] -->|必填| N
-    B["ovi_negative_text_embeds · WANVIDEOTEXTEMBEDS"] -->|可选| N
-    N -->|输出| Z["text_embeds · WANVIDEOTEXTEMBEDS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![WanVideo Ovi CFG · 接线图](art/node-143.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

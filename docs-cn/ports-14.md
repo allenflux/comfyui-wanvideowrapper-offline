@@ -1,4 +1,4 @@
-# ComfyUI-WanVideoWrapper · 接线图册
+# WanVideoWrapper · 接线图册
 
 [返回节点索引](../readme.md#catalog)　·　[上一页](ports-13.md)　·　[下一页](ports-15.md)
 
@@ -21,17 +21,7 @@
 
 工作流标识 `WanVideoVACEStartToEndFrame`　·　菜单 `WanVideoWrapper`
 
-```mermaid
-flowchart LR
-    N["WanVideo VACE Start To End Frame"]
-    A["num_frames · INT<br/>empty_frame_level · FLOAT"] -->|必填| N
-    B["start_image · IMAGE<br/>end_image · IMAGE<br/>control_images · IMAGE<br/>inpaint_mask · MASK<br/>另有 2 项"] -->|可选| N
-    N -->|输出| Z["images · IMAGE<br/>masks · MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![WanVideo VACE Start To End Frame · 接线图](art/node-131.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -52,17 +42,7 @@ flowchart LR
 
 工作流标识 `WanVideoVAELoader`　·　菜单 `WanVideoWrapper`
 
-```mermaid
-flowchart LR
-    N["WanVideo VAE Loader"]
-    A["model_name · COMBO"] -->|必填| N
-    B["precision · COMBO<br/>compile_args · WANCOMPILEARGS<br/>use_cpu_cache · BOOLEAN<br/>verbose · BOOLEAN"] -->|可选| N
-    N -->|输出| Z["vae · WANVAE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![WanVideo VAE Loader · 接线图](art/node-132.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -79,15 +59,7 @@ flowchart LR
 
 工作流标识 `WanVideoVRAMManagement`　·　菜单 `WanVideoWrapper`
 
-```mermaid
-flowchart LR
-    N["WanVideo VRAM Management"]
-    A["offload_percent · FLOAT"] -->|必填| N
-    N -->|输出| Z["vram_management_args · VRAM_MANAGEMENTARGS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![WanVideo VRAM Management · 接线图](art/node-133.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -100,17 +72,7 @@ flowchart LR
 
 工作流标识 `WanVideoLongCatAvatarExtendEmbeds`　·　菜单 `WanVideoWrapper`
 
-```mermaid
-flowchart LR
-    N["WanVideoLongCatAvatarExtendEmbeds"]
-    A["prev_latents · LATENT<br/>audio_embeds · MULTITALK_EMBEDS<br/>num_frames · INT<br/>overlap · INT<br/>另有 4 项"] -->|必填| N
-    B["ref_latent · LATENT<br/>samples · LATENT<br/>prev_images · IMAGE<br/>vae · WANVAE"] -->|可选| N
-    N -->|输出| Z["image_embeds · WANVIDIMAGE_EMBEDS<br/>samples_slice · LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![WanVideoLongCatAvatarExtendEmbeds · 接线图](art/node-134.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -135,15 +97,7 @@ flowchart LR
 
 工作流标识 `WanVideoSamplerExtraArgs`　·　菜单 `WanVideoWrapper`
 
-```mermaid
-flowchart LR
-    N["WanVideoSampler v2 Extra Args"]
-    B["riflex_freq_index · INT<br/>feta_args · FETAARGS<br/>context_options · WANVIDCONTEXT<br/>cache_args · CACHEARGS<br/>另有 8 项"] -->|可选| N
-    N -->|输出| Z["extra_args · WANVIDSAMPLEREXTRAARGS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![WanVideoSampler v2 Extra Args · 接线图](art/node-135.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -167,15 +121,7 @@ flowchart LR
 
 工作流标识 `Wav2VecModelLoader`　·　菜单 `WanVideoWrapper`
 
-```mermaid
-flowchart LR
-    N["Wav2vec2 Model Loader"]
-    A["model · COMBO<br/>base_precision · COMBO<br/>load_device · COMBO"] -->|必填| N
-    N -->|输出| Z["wav2vec_model · WAV2VECMODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Wav2vec2 Model Loader · 接线图](art/node-136.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -190,15 +136,7 @@ flowchart LR
 
 工作流标识 `WhisperModelLoader`　·　菜单 `WanVideoWrapper`
 
-```mermaid
-flowchart LR
-    N["Whisper Model Loader"]
-    A["model · COMBO<br/>base_precision · COMBO<br/>load_device · COMBO"] -->|必填| N
-    N -->|输出| Z["whisper_model · WHISPERMODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Whisper Model Loader · 接线图](art/node-137.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -213,15 +151,7 @@ flowchart LR
 
 工作流标识 `OviMMAudioVAELoader`　·　菜单 `WanVideoWrapper/Ovi`
 
-```mermaid
-flowchart LR
-    N["Ovi MMAudio VAE Loader"]
-    A["vae · COMBO<br/>vocoder · COMBO<br/>precision · COMBO"] -->|必填| N
-    N -->|输出| Z["mmaudio_vae · MMAUDIOVAE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Ovi MMAudio VAE Loader · 接线图](art/node-138.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -236,15 +166,7 @@ flowchart LR
 
 工作流标识 `WanVideoAddOviAudioToLatents`　·　菜单 `WanVideoWrapper/Ovi`
 
-```mermaid
-flowchart LR
-    N["WanVideo Add MMAudio To Latents"]
-    A["original_samples · LATENT<br/>audio_samples · LATENT"] -->|必填| N
-    N -->|输出| Z["samples · LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![WanVideo Add MMAudio To Latents · 接线图](art/node-139.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -258,15 +180,7 @@ flowchart LR
 
 工作流标识 `WanVideoDecodeOviAudio`　·　菜单 `WanVideoWrapper/Ovi`
 
-```mermaid
-flowchart LR
-    N["WanVideo Decode Ovi Audio"]
-    A["mmaudio_vae · MMAUDIOVAE<br/>samples · LATENT"] -->|必填| N
-    N -->|输出| Z["audio · AUDIO"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![WanVideo Decode Ovi Audio · 接线图](art/node-140.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

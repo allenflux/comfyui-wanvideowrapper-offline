@@ -1,4 +1,4 @@
-# ComfyUI-WanVideoWrapper · 接线图册
+# WanVideoWrapper · 接线图册
 
 [返回节点索引](../readme.md#catalog)　·　[上一页](ports-02.md)　·　[下一页](ports-04.md)
 
@@ -21,15 +21,7 @@
 
 工作流标识 `MTVCrafterEncodePoses`　·　菜单 `WanVideoWrapper`
 
-```mermaid
-flowchart LR
-    N["MTV Crafter Encode Poses"]
-    A["vqvae · VQVAE<br/>poses · NLFPRED"] -->|必填| N
-    N -->|输出| Z["mtvcrafter_motion · MTVCRAFTERMOTION<br/>pose_results · NLFPRED"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![MTV Crafter Encode Poses · 接线图](art/node-021.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -44,15 +36,7 @@ flowchart LR
 
 工作流标识 `MultiTalkModelLoader`　·　菜单 `WanVideoWrapper`
 
-```mermaid
-flowchart LR
-    N["Multi/InfiniteTalk Model Loader"]
-    A["model · COMBO"] -->|必填| N
-    N -->|输出| Z["model · MULTITALKMODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Multi/InfiniteTalk Model Loader · 接线图](art/node-022.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -65,17 +49,7 @@ flowchart LR
 
 工作流标识 `MultiTalkWav2VecEmbeds`　·　菜单 `WanVideoWrapper`
 
-```mermaid
-flowchart LR
-    N["Multi/InfiniteTalk Wav2vec2 Embeds"]
-    A["wav2vec_model · WAV2VECMODEL<br/>audio_1 · AUDIO<br/>normalize_loudness · BOOLEAN<br/>num_frames · INT<br/>另有 4 项"] -->|必填| N
-    B["audio_2 · AUDIO<br/>audio_3 · AUDIO<br/>audio_4 · AUDIO<br/>ref_target_masks · MASK<br/>另有 2 项"] -->|可选| N
-    N -->|输出| Z["multitalk_embeds · MULTITALK_EMBEDS<br/>audio · AUDIO<br/>num_frames · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Multi/InfiniteTalk Wav2vec2 Embeds · 接线图](art/node-023.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -103,15 +77,7 @@ flowchart LR
 
 工作流标识 `MultiTalkSilentEmbeds`　·　菜单 `WanVideoWrapper`
 
-```mermaid
-flowchart LR
-    N["MultiTalk Silent Embeds"]
-    A["num_frames · INT"] -->|必填| N
-    N -->|输出| Z["multitalk_embeds · MULTITALK_EMBEDS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![MultiTalk Silent Embeds · 接线图](art/node-024.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -124,17 +90,7 @@ flowchart LR
 
 工作流标识 `NLFPredict`　·　菜单 `WanVideoWrapper`
 
-```mermaid
-flowchart LR
-    N["NLF Predict"]
-    A["model · NLFMODEL<br/>images · IMAGE"] -->|必填| N
-    B["per_batch · INT"] -->|可选| N
-    N -->|输出| Z["pose_results · NLFPRED<br/>bboxes · BBOX"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![NLF Predict · 接线图](art/node-025.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -150,15 +106,7 @@ flowchart LR
 
 工作流标识 `NormalizeAudioLoudness`　·　菜单 `WanVideoWrapper`
 
-```mermaid
-flowchart LR
-    N["Normalize Audio Loudness"]
-    A["audio · AUDIO<br/>lufs · FLOAT"] -->|必填| N
-    N -->|输出| Z["audio · AUDIO"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Normalize Audio Loudness · 接线图](art/node-026.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -172,15 +120,7 @@ flowchart LR
 
 工作流标识 `QwenLoader`　·　菜单 `WanVideoWrapper`
 
-```mermaid
-flowchart LR
-    N["Qwen Loader"]
-    A["model · COMBO<br/>load_device · COMBO<br/>precision · COMBO"] -->|必填| N
-    N -->|输出| Z["QWENMODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Qwen Loader · 接线图](art/node-027.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -195,15 +135,7 @@ flowchart LR
 
 工作流标识 `ReCamMasterPoseVisualizer`　·　菜单 `WanVideoWrapper`
 
-```mermaid
-flowchart LR
-    N["ReCamMaster Pose Visualizer"]
-    A["camera_poses · CAMERAPOSES<br/>base_xval · FLOAT<br/>zval · FLOAT<br/>scale · FLOAT<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ReCamMaster Pose Visualizer · 接线图](art/node-028.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -220,17 +152,7 @@ flowchart LR
 
 工作流标识 `TextImageEncodeQwenVL`　·　菜单 `WanVideoWrapper`
 
-```mermaid
-flowchart LR
-    N["TextImageEncodeQwenVL"]
-    A["clip · CLIP<br/>prompt · STRING"] -->|必填| N
-    B["image · IMAGE"] -->|可选| N
-    N -->|输出| Z["qwenvl_embeds · QWENVL_EMBEDS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![TextImageEncodeQwenVL · 接线图](art/node-029.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -245,17 +167,7 @@ flowchart LR
 
 工作流标识 `WanVideoPromptExtender`　·　菜单 `WanVideoWrapper`
 
-```mermaid
-flowchart LR
-    N["Wan Video Prompt Extender"]
-    A["qwen · QWENMODEL<br/>prompt · STRING<br/>max_new_tokens · INT<br/>device · COMBO<br/>另有 1 项"] -->|必填| N
-    B["system_prompt · COMBO<br/>custom_system_prompt · STRING<br/>seed · INT"] -->|可选| N
-    N -->|输出| Z["STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Wan Video Prompt Extender · 接线图](art/node-030.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

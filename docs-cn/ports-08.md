@@ -1,4 +1,4 @@
-# ComfyUI-WanVideoWrapper · 接线图册
+# WanVideoWrapper · 接线图册
 
 [返回节点索引](../readme.md#catalog)　·　[上一页](ports-07.md)　·　[下一页](ports-09.md)
 
@@ -21,17 +21,7 @@
 
 工作流标识 `WanVideoEncode`　·　菜单 `WanVideoWrapper`
 
-```mermaid
-flowchart LR
-    N["WanVideo Encode"]
-    A["vae · WANVAE<br/>image · IMAGE<br/>enable_vae_tiling · BOOLEAN<br/>tile_x · INT<br/>另有 3 项"] -->|必填| N
-    B["noise_aug_strength · FLOAT<br/>latent_strength · FLOAT<br/>mask · MASK"] -->|可选| N
-    N -->|输出| Z["samples · LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![WanVideo Encode · 接线图](art/node-071.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -53,15 +43,7 @@ flowchart LR
 
 工作流标识 `WanVideoEncodeLatentBatch`　·　菜单 `WanVideoWrapper`
 
-```mermaid
-flowchart LR
-    N["WanVideo Encode Latent Batch"]
-    A["vae · WANVAE<br/>images · IMAGE<br/>enable_vae_tiling · BOOLEAN<br/>tile_x · INT<br/>另有 3 项"] -->|必填| N
-    N -->|输出| Z["samples · LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![WanVideo Encode Latent Batch · 接线图](art/node-072.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -80,15 +62,7 @@ flowchart LR
 
 工作流标识 `WanVideoEnhanceAVideo`　·　菜单 `WanVideoWrapper`
 
-```mermaid
-flowchart LR
-    N["WanVideo Enhance-A-Video"]
-    A["weight · FLOAT<br/>start_percent · FLOAT<br/>end_percent · FLOAT"] -->|必填| N
-    N -->|输出| Z["feta_args · FETAARGS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![WanVideo Enhance-A-Video · 接线图](art/node-073.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -103,15 +77,7 @@ flowchart LR
 
 工作流标识 `WanVideoExperimentalArgs`　·　菜单 `WanVideoWrapper`
 
-```mermaid
-flowchart LR
-    N["WanVideo Experimental Args"]
-    A["video_attention_split_steps · STRING<br/>cfg_zero_star · BOOLEAN<br/>use_zero_init · BOOLEAN<br/>zero_star_steps · INT<br/>另有 10 项"] -->|必填| N
-    N -->|输出| Z["exp_args · EXPERIMENTALARGS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![WanVideo Experimental Args · 接线图](art/node-074.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -137,17 +103,7 @@ flowchart LR
 
 工作流标识 `WanVideoExtraModelSelect`　·　菜单 `WanVideoWrapper`
 
-```mermaid
-flowchart LR
-    N["WanVideo Extra Model Select"]
-    A["extra_model · COMBO"] -->|必填| N
-    B["prev_model · VACEPATH"] -->|可选| N
-    N -->|输出| Z["extra_model · VACEPATH"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![WanVideo Extra Model Select · 接线图](art/node-075.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -161,17 +117,7 @@ flowchart LR
 
 工作流标识 `WanVideoFlashVSRDecoderLoader`　·　菜单 `WanVideoWrapper`
 
-```mermaid
-flowchart LR
-    N["WanVideo FlashVSR Decoder Loader"]
-    A["model_name · COMBO"] -->|必填| N
-    B["precision · COMBO"] -->|可选| N
-    N -->|输出| Z["vae · WANVAE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![WanVideo FlashVSR Decoder Loader · 接线图](art/node-076.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -185,15 +131,7 @@ flowchart LR
 
 工作流标识 `WanVideoFreeInitArgs`　·　菜单 `WanVideoWrapper`
 
-```mermaid
-flowchart LR
-    N["WanVideo Free Init Args"]
-    A["freeinit_num_iters · INT<br/>freeinit_method · COMBO<br/>freeinit_n · INT<br/>freeinit_d_s · FLOAT<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["freeinit_args · FREEINITARGS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![WanVideo Free Init Args · 接线图](art/node-077.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -210,15 +148,7 @@ flowchart LR
 
 工作流标识 `WanVideoFunCameraEmbeds`　·　菜单 `WanVideoWrapper`
 
-```mermaid
-flowchart LR
-    N["WanVideo FunCamera Embeds"]
-    A["poses · CAMERACTRL_POSES<br/>width · INT<br/>height · INT<br/>strength · FLOAT<br/>另有 2 项"] -->|必填| N
-    N -->|输出| Z["image_embeds · WANVIDIMAGE_EMBEDS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![WanVideo FunCamera Embeds · 接线图](art/node-078.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -236,15 +166,7 @@ flowchart LR
 
 工作流标识 `WanVideoImageResizeToClosest`　·　菜单 `WanVideoWrapper`
 
-```mermaid
-flowchart LR
-    N["WanVideo Image Resize To Closest"]
-    A["image · IMAGE<br/>generation_width · INT<br/>generation_height · INT<br/>aspect_ratio_preservation · COMBO"] -->|必填| N
-    N -->|输出| Z["image · IMAGE<br/>width · INT<br/>height · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![WanVideo Image Resize To Closest · 接线图](art/node-079.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -262,17 +184,7 @@ flowchart LR
 
 工作流标识 `WanVideoImageClipEncode`　·　菜单 `WanVideoWrapper`
 
-```mermaid
-flowchart LR
-    N["WanVideo ImageClip Encode (Deprecated)"]
-    A["clip_vision · CLIP_VISION<br/>image · IMAGE<br/>vae · WANVAE<br/>generation_width · INT<br/>另有 2 项"] -->|必填| N
-    B["force_offload · BOOLEAN<br/>noise_aug_strength · FLOAT<br/>latent_strength · FLOAT<br/>clip_embed_strength · FLOAT<br/>另有 1 项"] -->|可选| N
-    N -->|输出| Z["image_embeds · WANVIDIMAGE_EMBEDS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![WanVideo ImageClip Encode (Deprecated) · 接线图](art/node-080.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
